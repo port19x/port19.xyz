@@ -44,8 +44,12 @@
   {% set lifestyle = get_section(path="lifestyle/_index.md") %}
   {% set tech = get_section(path="tech/_index.md") %}
   {% set recipes = get_section(path="recipes/_index.md") %}
-  {% set feed = lifestyle.pages | concat(with=tech.pages) | concat(with=recipes.pages) %}
-  {% for post in feed | sort(attribute="date") | reverse | slice(end=15) %}
+  {% set feed = [
+    ...(lifestyle.pages | sort(attribute="permalink")),
+    ...(tech.pages | sort(attribute="permalink")),
+    ...(recipes.pages | sort(attribute="permalink"))
+  ] | sort(attribute="date") | reverse %}
+  {% for post in feed[:15] %}
     <li x-show="$store.filter.check($el)">
       <time>{{ post.date | date(format="%d.%m.%Y") }}</time>  &ndash;
       <a href="{{ post.permalink | safe }}">{{ post.title }}</a>
@@ -54,7 +58,7 @@
   </ul>
 
   <details> <summary><i>see all</i></summary> <ul x-data>
-  {% for post in feed | sort(attribute="date") | reverse | slice(start=15) %}
+  {% for post in feed[15:] %}
     <li x-show="$store.filter.check($el)">
       <time>{{ post.date | date(format="%d.%m.%Y") }}</time>  &ndash;
       <a href="{{ post.permalink | safe }}">{{ post.title }} </a>

@@ -2,6 +2,7 @@ base_url = "https://port19.xyz"
 title = "Port19s Webpage"
 generate_feeds = true
 feed_filenames = ["rss.xml"]
+skip_content_templating = ["**/*.md"]
 
 [markdown]
 render_emoji = true
