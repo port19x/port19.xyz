@@ -4,7 +4,10 @@ date = 2026-12-30
 description = "personal, spiritual, technology, ai"
 +++
 
-*will patch in the audio sometime tonight*
+<audio controls>
+  <source src="narrated.mp3" type="audio/mpeg">
+Your browser does not support the audio element.
+</audio>
 
 With the year coming to a close, I feel inspired to make one more blog post, kind of looking back on this very good and also quite eventful year for me and for technology.
 
